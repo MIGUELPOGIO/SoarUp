@@ -1,0 +1,422 @@
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+* {
+  box-sizing: border-box;
+}
+:root {
+  --ink: #1c1b18;
+  --muted: #6e6a63;
+  --edge: #e6e2d8;
+  --bone: #f7f5f0;
+  --accent: #d95d39;
+  --rust: #b5472a;
+  --green: #3b6e5c;
+  --surface: #fff;
+  --error: #b42318;
+  --track: #eae6df;
+}
+body {
+  margin: 0;
+  background: var(--bone);
+  color: var(--ink);
+  font:
+    400 15px/1.5 "DM Sans Variable",
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+@theme inline {
+  --color-bone: var(--bone);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-edge: var(--edge);
+  --color-danger: var(--error);
+}
+.auth {
+  font:
+    400 16px/1.5 var(--dm),
+    sans-serif;
+  padding: 24px 14px;
+  background: var(--bone);
+  color: var(--ink);
+}
+.auth .shell {
+  width: min(100%, 440px);
+}
+.auth .wordmark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.auth .panel {
+  border: 1px solid var(--edge);
+  background: var(--surface);
+  border-radius: 22px;
+  box-shadow: 0 10px 40px #1c1b180a;
+}
+.auth .inside {
+  padding: 24px 18px;
+}
+.auth .cover {
+  height: 186px;
+  background: url(/trail.svg) right center/cover;
+  border-radius: 21px 21px 0 0;
+}
+.auth h1 {
+  font-size: 28px;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  margin: 0 0 24px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.auth p {
+  margin: 0;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.auth a,
+.auth .textButton {
+  font-weight: 600;
+  color: var(--rust);
+  text-underline-offset: 3px;
+}
+.auth button,
+.auth input {
+  font: inherit;
+  color: inherit;
+}
+.auth button,
+.auth a,
+.auth input,
+.auth .roles label {
+  transition:
+    background-color 160ms,
+    border-color 160ms,
+    box-shadow 160ms;
+}
+.auth button,
+.auth .action,
+.auth .wordmark {
+  cursor: pointer;
+  min-height: 48px;
+}
+.auth button:disabled {
+  cursor: default;
+}
+.auth button:disabled:not(:where(.social button)) {
+  background: var(--track);
+  color: var(--muted);
+  border-color: var(--track);
+}
+.auth :focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.auth .action {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 6px;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.auth .action:not(.primaryAuth):not(:disabled):hover {
+  background: var(--bone);
+  border-color: var(--muted);
+}
+.auth .social button[aria-busy="true"] {
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+  border-color: var(--accent);
+  color: var(--rust);
+  cursor: wait;
+}
+.auth .primaryAuth {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--surface);
+  font-size: 20px;
+  font-weight: 700;
+}
+.auth .primaryAuth:not(:disabled):hover {
+  background: var(--rust);
+}
+.auth .social,
+.auth form {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.auth form {
+  gap: 16px;
+}
+.auth .note,
+.strength {
+  font-size: 12px;
+  text-align: center;
+  color: var(--muted);
+  margin-top: 10px;
+}
+.auth .divider,
+.strength,
+.auth .options,
+.auth .consent,
+.auth .options label,
+.auth .err {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.auth .divider {
+  margin: 18px 0;
+  font-size: 14px;
+  color: var(--muted);
+  gap: 14px;
+}
+.auth .divider:before,
+.auth .divider:after {
+  content: "";
+  height: 1px;
+  background: var(--track);
+  flex: 1;
+}
+.auth label,
+.auth legend {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.auth input:not([type="checkbox"], [type="radio"]) {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--edge);
+  background: var(--surface);
+}
+.auth input[aria-invalid="true"] {
+  border-color: var(--error);
+}
+.auth .secret {
+  position: relative;
+}
+.auth .secret input:not([type="checkbox"], [type="radio"]) {
+  padding-right: 50px;
+}
+.auth .secret button {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 48px;
+  background: none;
+  border: 0;
+  color: var(--muted);
+  border-radius: 12px;
+}
+.auth .err {
+  font-size: 14px;
+  margin-top: 6px;
+  color: var(--error);
+}
+.auth .err svg {
+  flex: none;
+}
+.auth .success {
+  color: var(--green);
+  text-align: center;
+}
+.auth .strength {
+  margin-top: 6px;
+}
+.meter {
+  display: flex;
+  gap: 4px;
+  flex: 1;
+}
+.meter i {
+  background: var(--track);
+  height: 5px;
+  border-radius: 3px;
+  flex: 1;
+}
+.level1 i:first-child,
+.level2 i:not(:last-child) {
+  background: var(--accent);
+}
+.level3 i {
+  background: var(--green);
+}
+.auth .options {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+.auth .options label,
+.auth .consent label {
+  margin: 0;
+  cursor: pointer;
+}
+.auth input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  margin: 0;
+  accent-color: var(--accent);
+}
+.auth .options label,
+.auth .consent,
+.auth .options a,
+.auth .switch a {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+}
+.auth .switch {
+  margin-top: 12px;
+  text-align: center;
+  font-size: 14px;
+}
+.auth fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.auth .roles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.auth .roles label {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 14px 4px;
+  border-radius: 12px;
+  border: 1px solid var(--edge);
+  cursor: pointer;
+  margin: 0;
+}
+.auth .roles input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.auth .roles label {
+  --role-color: var(--rust);
+  --role-border: var(--accent);
+}
+.auth .roles label[data-role="coach"] {
+  --role-color: var(--green);
+  --role-border: var(--green);
+}
+.auth .roles svg {
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  border-radius: 50%;
+  color: var(--role-color);
+  background: color-mix(in srgb, var(--role-border) 12%, var(--surface));
+  transition: color 160ms, background-color 160ms;
+}
+.auth .roles label:has(:checked) {
+  border-color: var(--role-border);
+  color: var(--role-color);
+  box-shadow: inset 0 0 0 1px var(--role-border);
+  background: color-mix(in srgb, var(--role-border) 5%, var(--surface));
+}
+.auth .roles label:has(:checked) svg {
+  background: var(--role-color);
+  color: var(--surface);
+}
+.auth .roles label:has(:focus-visible),
+.otp:focus-within {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.auth .textButton {
+  background: none;
+  border: 0;
+  font-size: 14px;
+  padding: 0;
+}
+.auth .textButton:disabled {
+  background: none;
+}
+.otp {
+  position: relative;
+  border-radius: 12px;
+}
+.auth .otp input {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  opacity: 0;
+  cursor: text;
+}
+.otp div {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+}
+.otp span {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  min-height: 54px;
+  font-size: 20px;
+  font-weight: 600;
+}
+.auth .otp,
+.auth input[type="tel"] {
+  font-family: var(--inter), sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.otp:focus-within .next {
+  border-color: var(--accent);
+}
+.spin {
+  animation: turn 0.9s linear infinite;
+}
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (min-width: 480px) {
+  .auth .inside {
+    padding: 32px;
+  }
+  .auth .cover + .inside h1 {
+    font-size: 40px;
+  }
+  .auth .cover {
+    height: 210px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .auth * {
+    transition: none !important;
+  }
+  .spin {
+    animation: none;
+  }
+}

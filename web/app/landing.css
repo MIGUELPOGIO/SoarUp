@@ -1,0 +1,800 @@
+.landing {
+  font:
+    400 16px/1.5 var(--dm),
+    sans-serif;
+  color: var(--ink);
+  background: var(--bone);
+  --soft-shadow: 0 10px 30px #1c1b1809;
+}
+.landing :where(h1, h2, h3, p, ul, ol, fieldset) {
+  margin: 0;
+  padding: 0;
+}
+.landing :is(h1, h2, h3) {
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.landing :is(ul, ol) {
+  list-style: none;
+}
+.landing p {
+  color: var(--muted);
+}
+.landing :is(a, button) {
+  font:
+    600 15px/1.25 var(--dm),
+    sans-serif;
+  color: var(--ink);
+  cursor: pointer;
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition:
+    transform 0.18s,
+    box-shadow 0.18s,
+    color 0.18s;
+}
+.landing :focus-visible,
+.sports label:has(:focus-visible) {
+  outline: 3px solid var(--rust);
+  outline-offset: 4px;
+}
+.landing a:hover {
+  color: var(--rust);
+}
+.landing b,
+.device small,
+.device .previewTop span:last-child {
+  font-family: var(--inter), sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.lpWrap {
+  width: min(1200px, calc(100% - 40px));
+  margin-inline: auto;
+}
+.landing header,
+.landing footer,
+.landing #start > div,
+.previewTop,
+.greeting,
+.meters,
+.exampleLabel,
+.fuel,
+.steps li,
+.steps li div,
+.mealIdeas,
+.mealIdeas li,
+.coachBlock {
+  display: flex;
+  align-items: center;
+}
+.landing header,
+.previewTop,
+.greeting,
+#start > div {
+  justify-content: space-between;
+}
+.landing header {
+  height: 76px;
+}
+.landing header img {
+  width: 125px;
+  height: auto;
+  transition: transform 0.2s;
+}
+.landing header a:hover img {
+  transform: translateY(-4px);
+}
+.landing header a:last-child {
+  padding-inline: 10px;
+}
+.heroLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  align-content: center;
+  padding-bottom: 46px;
+  min-height: calc(100svh - 76px);
+}
+.scenery {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: clamp(196px, 27svh, 300px);
+  border-radius: 24px;
+  background: var(--bone);
+}
+.scenery > div,
+.sunrise {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+}
+@media (max-width: 1023px) {
+  .sunrise {
+    width: 148%;
+    left: auto;
+    right: 0;
+  }
+  .scenery {
+    max-height: 64vw;
+  }
+}
+@media (min-width: 600px) and (max-width: 1023px) {
+  .sunrise {
+    width: 104%;
+  }
+  .heroLayout {
+    max-width: 620px;
+  }
+}
+.scenery > div,
+.swap > div {
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+.scenery > div[aria-hidden="true"],
+.swap > div[aria-hidden="true"] {
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+}
+.swap {
+  display: grid;
+}
+.swap > div {
+  grid-area: 1/1;
+}
+.landing .pitch h1 {
+  font-size: clamp(36px, 9.8vw, 40px);
+  line-height: 1.07;
+  letter-spacing: -0.055em;
+}
+.pitch h1 span {
+  color: var(--accent);
+}
+.landing .pitch p {
+  font-size: 17px;
+  margin: 12px 0 8px;
+  max-width: 435px;
+  text-wrap: pretty;
+}
+.tagline {
+  color: var(--green);
+  font-weight: 600;
+  font-size: 15px;
+}
+.sportPicker {
+  border: 0;
+  min-inline-size: 0;
+}
+.sportPicker legend {
+  padding: 0;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: -0.025em;
+}
+.sports {
+  display: flex;
+  gap: 9px;
+  overflow-x: auto;
+  padding: 9px 20px;
+  margin-inline: -20px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--edge) transparent;
+  scroll-padding: 20px;
+}
+.sports label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 48px;
+  border-radius: 32px;
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  padding: 10px 16px;
+  cursor: pointer;
+  transition:
+    background 0.18s,
+    border-color 0.18s,
+    transform 0.18s;
+}
+.sports label svg {
+  color: var(--muted);
+}
+.sports input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+}
+.sports label:hover {
+  border-color: var(--accent);
+}
+.sports label:has(:checked) {
+  background: var(--rust);
+  color: var(--surface);
+  border-color: var(--rust);
+}
+.sports label:has(:checked) svg {
+  color: var(--surface);
+}
+.heroActions > div {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-direction: column;
+}
+.landing .planLink {
+  width: 100%;
+  background: var(--accent);
+  color: var(--surface);
+  font-size: 20px;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+  gap: 18px;
+  min-height: 56px;
+  border-radius: 14px;
+  padding: 14px 24px;
+  box-shadow: 0 6px 16px #b5472a1a;
+}
+.landing .planLink:hover,
+.device button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px #1c1b181c;
+  color: var(--surface);
+}
+.landing :is(.planLink, .device button, .sports label):active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+.heroActions {
+  text-align: center;
+}
+@media (max-width: 1023px) {
+  .heroActions {
+    grid-row: 4;
+  }
+  .heroActions > div {
+    justify-content: center;
+  }
+  .heroLayout {
+    gap: 14px;
+  }
+  .sample {
+    margin-top: 8px;
+  }
+}
+.landing .heroActions p {
+  margin-top: 8px;
+  font-size: 13px;
+  text-wrap: balance;
+}
+.sample {
+  width: min(100%, 326px);
+  justify-self: center;
+  position: relative;
+  z-index: 1;
+  padding: 7px;
+  border-radius: 40px;
+  background: var(--ink);
+  box-shadow:
+    0 18px 38px #1c1b181c,
+    0 4px 10px #1c1b180d;
+}
+.device {
+  background: var(--surface);
+  padding: 18px 17px 15px;
+  border: 1px solid var(--edge);
+  border-radius: 33px;
+  font-size: 14px;
+}
+.previewTop {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+.device .previewTop span:last-child {
+  font: 600 11px var(--dm);
+  letter-spacing: 0;
+  background: var(--bone);
+  color: var(--muted);
+  padding: 6px 10px;
+  border-radius: 20px;
+}
+.greeting {
+  margin-top: 12px;
+}
+.device strong {
+  font-size: 18px;
+  display: block;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+.greeting small {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 500;
+}
+.greeting svg,
+.exampleLabel {
+  color: var(--rust);
+}
+.meters {
+  padding: 16px 0;
+  justify-content: space-evenly;
+  align-items: flex-end;
+}
+.score {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.dial {
+  width: 80px;
+  height: 80px;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.dial svg {
+  width: 100%;
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+  fill: none;
+  stroke: var(--track);
+  stroke-width: 7;
+}
+.dial circle + circle {
+  stroke-linecap: round;
+  stroke: var(--accent);
+  transition: stroke-dashoffset 0.9s ease-out;
+}
+.dial b {
+  font-size: 18px;
+  letter-spacing: -0.04em;
+}
+.score + .score .dial {
+  width: 65px;
+  height: 65px;
+  margin-bottom: 6px;
+}
+.score + .score .dial b {
+  font-size: 15px;
+}
+.score + .score circle + circle {
+  stroke: var(--green);
+}
+.example {
+  border: 1px solid var(--edge);
+  background: var(--bone);
+  border-radius: 17px;
+  padding: 13px;
+}
+.exampleLabel {
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.example .swap span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  margin: 6px 0;
+  font-weight: 600;
+}
+.example .swap span svg {
+  margin-left: 6px;
+}
+.landing .example p {
+  font-size: 13px;
+  line-height: 1.4;
+}
+.fuel {
+  border-top: 1px solid var(--edge);
+  padding-top: 10px;
+  margin-top: 10px;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.fuel svg {
+  color: var(--green);
+  flex: none;
+}
+.landing .device button {
+  width: 100%;
+  border: 1px solid var(--edge);
+  background: var(--surface);
+  border-radius: 24px;
+  margin-top: 12px;
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 8px 14px;
+  font-size: 14px;
+  color: var(--ink);
+}
+.device button i {
+  margin-left: auto;
+  width: 36px;
+  border-radius: 20px;
+  padding: 3px;
+  background: var(--muted);
+}
+.device button i:before {
+  content: "";
+  display: block;
+  height: 15px;
+  width: 15px;
+  background: var(--surface);
+  border-radius: 100%;
+  transition: transform 0.18s;
+}
+.device button[aria-checked="true"] i {
+  background: var(--green);
+}
+.device button[aria-checked="true"] i:before {
+  transform: translateX(15px);
+}
+.stickyPlan {
+  position: fixed;
+  z-index: 4;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--bone);
+  border-top: 1px solid var(--edge);
+  padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+}
+.lpSection {
+  border-top: 1px solid var(--edge);
+  padding: 42px 0;
+}
+.landing h2 {
+  font-size: clamp(28px, 3vw, 40px);
+}
+.landing h3 {
+  font-size: 22px;
+  margin: 18px 0 9px;
+}
+.landing h2 + p {
+  margin-top: 12px;
+}
+.three {
+  display: grid;
+  gap: 16px;
+}
+.landing .three,
+.landing .mealIdeas {
+  margin-top: 26px;
+}
+.steps li {
+  gap: 16px;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.steps li div {
+  position: relative;
+  flex: none;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 17px;
+  background: var(--track);
+  color: var(--green);
+}
+.steps li b {
+  position: absolute;
+  top: -6px;
+  right: -5px;
+  border-radius: 12px;
+  font-size: 11px;
+  background: var(--green);
+  color: var(--surface);
+  padding: 2px 5px;
+}
+.levels article {
+  padding: 24px;
+  background: var(--surface);
+  box-shadow: var(--soft-shadow);
+  border-radius: 20px;
+  border: 1px solid var(--edge);
+}
+.levels svg,
+.mealIdeas svg {
+  color: var(--rust);
+}
+.levels article:first-child svg,
+.mealIdeas li:nth-child(even) svg {
+  color: var(--green);
+}
+.mealIdeas {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.mealIdeas li {
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  padding: 14px;
+  border-radius: 15px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.coachBlock {
+  padding: 28px 22px;
+  border-radius: 24px;
+  margin-bottom: 46px;
+  background: var(--green);
+  color: var(--surface);
+  gap: 24px;
+}
+.coachBlock svg {
+  flex: none;
+}
+.landing .coachBlock p {
+  color: var(--surface);
+}
+#start {
+  background: var(--accent);
+  color: var(--surface);
+}
+#start > div {
+  padding: 36px 0;
+  flex-wrap: wrap;
+  gap: 22px;
+}
+#start .planLink {
+  background: var(--surface);
+  color: var(--rust);
+}
+.landing footer {
+  min-height: 88px;
+  gap: 20px;
+}
+.landing footer strong {
+  margin-right: auto;
+}
+.landing footer a {
+  font-size: 14px;
+  color: var(--muted);
+}
+@media (min-width: 720px) {
+  .lpWrap {
+    width: min(1200px, calc(100% - 88px));
+  }
+  .landing .planLink {
+    width: auto;
+  }
+  .heroActions > div {
+    flex-direction: row;
+    gap: 22px;
+  }
+  .three {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .mealIdeas li {
+    flex: 1;
+    flex-direction: column;
+    text-align: center;
+    padding: 24px 8px;
+  }
+  .mealIdeas svg {
+    width: 32px;
+    height: 32px;
+  }
+  .coachBlock {
+    padding: 42px;
+  }
+  .lpSection {
+    padding: 60px 0;
+  }
+}
+@media (min-width: 1024px) {
+  .stickyPlan {
+    display: none;
+  }
+  .landing header {
+    height: 96px;
+  }
+  .landing header img {
+    width: 150px;
+  }
+  .heroLayout {
+    grid-template-columns: 47% 53%;
+    grid-template-rows: 1fr auto auto auto 1fr;
+    min-height: 0;
+    gap: 0;
+    padding: 26px 0 76px;
+  }
+  .pitch {
+    grid-area: 2/1;
+    margin-right: 12px;
+  }
+  .landing .pitch h1 {
+    font-size: clamp(44px, 4.3vw, 56px);
+  }
+  .landing .pitch p {
+    font-size: 20px;
+    margin: 18px 0 12px;
+  }
+  .tagline {
+    font-size: 17px;
+  }
+  .landing .sportPicker {
+    grid-area: 3/1;
+    margin: 30px 12px 30px 0;
+  }
+  .sports {
+    margin: 12px 0 0;
+    padding: 0 8px 0 0;
+    overflow: visible;
+    flex-wrap: wrap;
+    max-width: 535px;
+  }
+  .sports label {
+    padding-inline: 10px;
+    gap: 6px;
+  }
+  .heroActions {
+    grid-area: 4/1;
+    text-align: left;
+  }
+  .landing .heroActions p {
+    margin-top: 18px;
+  }
+  .scenery,
+  .sample {
+    grid-area: 1/2/6/3;
+  }
+  .scenery {
+    height: auto;
+    min-height: 550px;
+    align-self: stretch;
+    margin-left: 10%;
+    border-radius: 36px;
+  }
+  .sunrise {
+    width: 100%;
+    height: 100%;
+  }
+  .sample {
+    justify-self: start;
+    align-self: center;
+    width: min(49%, 314px);
+    min-width: 278px;
+  }
+  .landing .lpSection h2 {
+    font-size: 36px;
+  }
+  .steps li {
+    padding-right: 36px;
+  }
+}
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .scenery {
+    margin-left: 5%;
+  }
+  .sunrise {
+    width: 110%;
+    left: auto;
+    right: -6%;
+  }
+  .device {
+    padding: 16px 12px;
+  }
+  .heroActions > div {
+    gap: 14px;
+  }
+  .landing .planLink {
+    padding-inline: 18px;
+  }
+  .sports label {
+    font-size: 13px;
+  }
+}
+/* The previous layer fades out as the incoming layer appears. */
+@keyframes lpFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.swap > div:first-child:not(:only-child) {
+  animation: lpFade 0.3s ease;
+}
+.example > .swap {
+  min-height: 96px;
+}
+.fuel .swap {
+  min-height: 18px;
+}
+.tagline {
+  min-height: 1.5em;
+}
+@media (min-width: 1200px) {
+  .sports {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    max-width: 520px;
+  }
+  .sports label {
+    justify-content: center;
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 420px) {
+  .tagline {
+    min-height: 3em;
+  }
+}
+@keyframes lpRise {
+  from {
+    transform: translateY(105px);
+    opacity: 0.3;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes lpEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scenery > div:only-child .morningSun {
+    animation: lpRise 1.2s ease-out both;
+  }
+  .pitch {
+    animation: lpEnter 0.52s ease-out both;
+  }
+  .sportPicker {
+    animation: lpEnter 0.52s 0.1s ease-out both;
+  }
+  .sample {
+    animation: lpEnter 0.52s 0.2s ease-out both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing *,
+  .landing *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+  .landing :is(a, button, label):is(:hover, :active),
+  .landing header a:hover img {
+    transform: none;
+  }
+  .dial circle + circle {
+    stroke-dashoffset: var(--final);
+  }
+}
