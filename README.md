@@ -1,5 +1,9 @@
 # SoarUp
 
+[Open the live demo](https://miguelpogio.github.io/SoarUp/)
+
+GitHub Actions publishes the static export from web/out when web changes land on main. Set NEXT_PUBLIC_BASE_PATH=/SoarUp when building for Pages. Leave it unset for local development.
+
 Sport-specific training, nutrition and recovery for athletes and coaches.
 
 ## Web

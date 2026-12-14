@@ -93,7 +93,7 @@ export default function Home() {
         /* Return to login if site storage is unavailable. */
       }
       setUser(null);
-      window.location.replace("/login");
+      window.location.replace((process.env.NEXT_PUBLIC_BASE_PATH || "") + "/login/");
     };
     queueMicrotask(refresh);
     window.addEventListener("pageshow", refresh);
@@ -376,7 +376,7 @@ function Dashboard({ user }: { user: User }) {
       <header>
         <div className="bar">
           <button className="brand" onClick={() => navigate(0)}>
-            <Image src="/soarup.png" alt="SoarUp" width={126} height={42} unoptimized loading="eager" />
+            <Image src={(process.env.NEXT_PUBLIC_BASE_PATH || "") + "/soarup.png"} alt="SoarUp" width={126} height={42} unoptimized loading="eager" />
           </button>
           <nav>
             {tabs.map((t, i) => {

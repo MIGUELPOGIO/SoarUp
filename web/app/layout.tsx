@@ -9,7 +9,7 @@ export const metadata = {
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={dm.variable + " " + inter.variable}>
-      <body>{children}</body>
+      <body style={{ "--trail": `url(${process.env.NEXT_PUBLIC_BASE_PATH || ""}/trail.svg)` } as React.CSSProperties}>{children}</body>
     </html>
   );
 }

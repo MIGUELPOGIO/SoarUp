@@ -15,7 +15,7 @@ export default function Landing() {
       <header className="lpWrap">
         <Link prefetch={false} href="/" aria-label="SoarUp home">
           <Image
-            src="/brand/soarup-horizontal.svg"
+            src={(process.env.NEXT_PUBLIC_BASE_PATH || "") + "/brand/soarup-horizontal.svg"}
             width={144}
             height={48}
             alt="SoarUp"

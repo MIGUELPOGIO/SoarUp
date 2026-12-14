@@ -60,7 +60,7 @@ body {
 }
 .auth .cover {
   height: 186px;
-  background: url(/trail.svg) right center/cover;
+  background: var(--trail) right center/cover;
   border-radius: 21px 21px 0 0;
 }
 .auth h1 {

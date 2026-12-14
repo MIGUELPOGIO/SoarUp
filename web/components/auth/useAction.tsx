@@ -12,7 +12,8 @@ export function useAction() {
       await task();
       if (to) {
         // Drop cached forms and credentials at the session boundary.
-        window.location.replace(to);
+        const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
+        window.location.replace(base ? base + to + "/" : to);
         return;
       }
     } catch (e) {
